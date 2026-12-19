@@ -36,5 +36,10 @@ module.exports = {
     ],
     resolve: {
         extensions: ['.js', '.jsx'],
+        // dom-helpers v6 stores its modules under cjs/ and esm/; the
+        // react-big-calendar distribution imports the legacy root subpaths.
+        alias: {
+            'dom-helpers': path.join(__dirname, 'node_modules/dom-helpers/cjs'),
+        },
     }
 };
